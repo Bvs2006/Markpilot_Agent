@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketPilot AI — Live Demo Guide &amp; Presentation Script</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0c4a6e 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 1.5rem 2rem;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: #cbd5e1;
+      max-width: 780px;
+      margin: 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.5rem;
+    }
+    .stat-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+    .stat-card span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    main {
+      padding: 2rem 1.5rem 4rem;
+    }
+    .section-title {
+      font-size: 1.35rem;
+      margin: 2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+    .arch-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+    }
+    .arch-node {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .arch-arrow {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0 1rem;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .pill {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .progress-box {
+      font-size: 0.9rem;
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+    .scene-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.1rem;
+      transition: border-color 0.2s;
+    }
+    .scene-card.done {
+      border-color: var(--accent-2);
+      opacity: 0.88;
+    }
+    .scene-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .scene-title {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .scene-tag {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(167, 139, 250, 0.15);
+      color: var(--purple);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      white-space: nowrap;
+    }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .talk-box {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      padding: 0.7rem 0.95rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 0.9rem;
+      font-size: 0.93rem;
+    }
+    .talk-box strong { color: var(--accent); }
+    .prompts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+    }
+    .prompt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.8rem;
+    }
+    .prompt-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      word-break: break-word;
+    }
+    .prompt-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-left: 0.5rem;
+    }
+    .copy-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .expected-box {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      background: rgba(34, 197, 94, 0.08);
+      border-left: 3px solid var(--accent-2);
+      padding: 0.55rem 0.9rem;
+      border-radius: 0 8px 8px 0;
+    }
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .qa-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1rem;
+      color: var(--warn);
+    }
+    .qa-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+    .checklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+    }
+    .checklist code {
+      background: var(--bg);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      color: var(--accent);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">Live Demo Script &amp; Explainer</div>
+      <h1>MarketPilot AI — Telegram Business Operations Agent</h1>
+      <p class="subtitle">
+        A complete walkthrough of questions to ask your bot during a live demonstration, paired with talking points explaining the LangGraph architecture, deterministic Python tools, SQLite persistence, and optional Google &amp; Instagram integrations.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <strong>10 Specialists</strong>
+          <span>LangGraph supervisor routing to focused nodes</span>
+        </div>
+        <div class="stat-card">
+          <strong>16 DB Tables</strong>
+          <span>SQLAlchemy + SQLite business-isolated state</span>
+        </div>
+        <div class="stat-card">
+          <strong>3 Languages</strong>
+          <span>English, Telugu (incl. Tenglish), and Hindi</span>
+        </div>
+        <div class="stat-card">
+          <strong>19 Commands</strong>
+          <span>Telegram shortcuts + natural chat + uploads</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">1. How to Explain the Architecture (30-Second Pitch)</h2>
+    <div class="arch-flow">
+      <span class="arch-node">Telegram User</span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-node">Telegram Bot (Handlers + Keyboards)</span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-node">LangGraph Supervisor (Groq + Intent)</span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-node">10 Specialist Nodes</span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-node">Deterministic Python / Google / Meta / Marketplace Tools</span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-node">SQLite DB + Persistent Checkpointer</span>
+      <span class="arch-arrow">→</span>
+      <span class="arch-node">Formatted Telegram Reply</span>
+    </div>
+
+    <h2 class="section-title">2. Pre-Demo Launch Checklist</h2>
+    <div class="checklist">
+      <p><strong>Run one instance cleanly before presenting:</strong></p>
+      <p><code>cd "C:\Bussiness Online Bot\marketpilot-ai\backend"</code></p>
+      <p><code>.\venv\Scripts\python.exe run.py --mode all</code></p>
+      <ul>
+        <li>Verify <code>http://localhost:8001/health</code> returns <code>{"status":"ok","service":"MarketPilot AI"}</code> (needed if demoing Google or Instagram OAuth callbacks).</li>
+        <li>Keep a sample <code>sample_products.csv</code> and one product photo ready on your desktop to demo file uploads.</li>
+        <li>If starting fresh for an audience, run <code>/reset</code> or use a test Telegram account so onboarding plays live from Step 1/9.</li>
+      </ul>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-pills">
+        <button class="pill active" onclick="filterScenes('all', this)">All Scenes (10)</button>
+        <button class="pill" onclick="filterScenes('core', this)">Core &amp; Inventory</button>
+        <button class="pill" onclick="filterScenes('growth', this)">Pricing, Listings &amp; Marketing</button>
+        <button class="pill" onclick="filterScenes('integrations', this)">Google, Instagram &amp; Marketplaces</button>
+      </div>
+      <div class="progress-box" id="progressText">Completed: 0 / 10 scenes</div>
+    </div>
+
+    <!-- Scene 1 -->
+    <section class="scene-card" data-group="core">
+      <div class="scene-header">
+        <div>
+          <span class="scene-tag">Scene 1 • Onboarding &amp; Memory</span>
+          <h3 class="scene-title">Step-by-Step Business Registration</h3>
+        </div>
+        <label class="check-label"><input type="checkbox" onchange="updateProgress(this)" /> Done</label>
+      </div>
+      <div class="talk-box">
+        <strong>What to explain:</strong> MarketPilot AI doesn't dump a giant form on small shop owners. It guides them one question at a time in English, Telugu, or Hindi, lets optional fields like description and GST be skipped, persists state in SQLite via a LangGraph checkpointer, and makes Google Workspace strictly optional.
+      </div>
+      <div class="prompts-list">
+        <div class="prompt-row">
+          <div><span class="prompt-text">/start</span> <span class="prompt-note">(or "start onboarding")</span></div>
+          <button class="copy-btn" onclick="copyPrompt('/start', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <div><span class="prompt-text">Sri Sai Kirana</span> <span class="prompt-note">→ answer owner, type, city, state, language, currency, then "skip" / "no"</span></div>
+          <button class="copy-btn" onclick="copyPrompt('Sri Sai Kirana', this)">Copy</button>
+        </div>
+      </div>
+      <div class="expected-box">
+        <strong>What happens:</strong> Creates Business &amp; BusinessMember records in SQLite, sets preferred language, and prompts optionally to connect Google Workspace.
+      </div>
+    </section>
+
+    <!-- Scene 2 -->
+    <section class="scene-card" data-group="core">
+      <div class="scene-header">
+        <div>
+          <span class="scene-tag">Scene 2 • Business Management</span>
+          <h3 class="scene-title">Real Data Summaries &amp; Daily Tasks</h3>
+        </div>
+        <label class="check-label"><input type="checkbox" onchange="updateProgress(this)" /> Done</label>
+      </div>
+      <div class="talk-box">
+        <strong>What to explain:</strong> Unlike generic chatbots that hallucinate revenue numbers, our Business Assistant reads strictly from stored SQLite records and tells the user honestly what exists today.
+      </div>
+      <div class="prompts-list">
+        <div class="prompt-row">
+          <span class="prompt-text">Show my business summary</span>
+          <button class="copy-btn" onclick="copyPrompt('Show my business summary', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">Create a daily business report</span>
+          <button class="copy-btn" onclick="copyPrompt('Create a daily business report', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">What tasks should I complete today?</span>
+          <button class="copy-btn" onclick="copyPrompt('What tasks should I complete today?', this)">Copy</button>
+        </div>
+      </div>
+      <div class="expected-box">
+        <strong>What happens:</strong> Computes real product counts, stock valuation, low-stock counts, draft counts, and prioritized daily actions from SQLite.
+      </div>
+    </section>
+
+    <!-- Scene 3 -->
+    <section class="scene-card" data-group="core">
+      <div class="scene-header">
+        <div>
+          <span class="scene-tag">Scene 3 • Product Catalog &amp; Multilingual NLU</span>
+          <h3 class="scene-title">Natural-Language Products + Confirmation Gate</h3>
+        </div>
+        <label class="check-label"><input type="checkbox" onchange="updateProgress(this)" /> Done</label>
+      </div>
+      <div class="talk-box">
+        <strong>What to explain:</strong> Sellers talk naturally — even mixing English and Telugu (Tenglish). Every add, price update, search, or CSV/Excel export runs through Pydantic-validated Python tools, and destructive actions like delete require explicit Yes/No confirmation.
+      </div>
+      <div class="prompts-list">
+        <div class="prompt-row">
+          <span class="prompt-text">Add 10 kg Basmati Rice at ₹120 per kg</span>
+          <button class="copy-btn" onclick="copyPrompt('Add 10 kg Basmati Rice at ₹120 per kg', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">Add 4 kg Sugar at ₹48 per kg</span>
+          <button class="copy-btn" onclick="copyPrompt('Add 4 kg Sugar at ₹48 per kg', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <div><span class="prompt-text">Na shop lo products chupinchu</span> <span class="prompt-note">(Tenglish!)</span></div>
+          <button class="copy-btn" onclick="copyPrompt('Na shop lo products chupinchu', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">Update the price of sugar to ₹50</span>
+          <button class="copy-btn" onclick="copyPrompt('Update the price of sugar to ₹50', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">Find products below ₹100</span>
+          <button class="copy-btn" onclick="copyPrompt('Find products below ₹100', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <div><span class="prompt-text">Delete sugar</span> <span class="prompt-note">(shows Yes/No inline confirmation buttons — tap No to keep!)</span></div>
+          <button class="copy-btn" onclick="copyPrompt('Delete sugar', this)">Copy</button>
+        </div>
+      </div>
+      <div class="expected-box">
+        <strong>What happens:</strong> Demonstrates multilingual routing, SQLite CRUD, inline confirmation keyboard, and zero accidental deletions.
+      </div>
+    </section>
+
+    <!-- Scene 4 -->
+    <section class="scene-card" data-group="core">
+      <div class="scene-header">
+        <div>
+          <span class="scene-tag">Scene 4 • Inventory &amp; Audit Trail</span>
+          <h3 class="scene-title">Stock Tracking, Low-Stock Alerts &amp; Restocking</h3>
+        </div>
+        <label class="check-label"><input type="checkbox" onchange="updateProgress(this)" /> Done</label>
+      </div>
+      <div class="talk-box">
+        <strong>What to explain:</strong> Every single stock change creates an immutable <code>InventoryTransaction</code> record. No silent edits. The bot also identifies low/out-of-stock products against thresholds and suggests restock quantities and estimated purchase costs.
+      </div>
+      <div class="prompts-list">
+        <div class="prompt-row">
+          <span class="prompt-text">Rice stock entha undi?</span>
+          <button class="copy-btn" onclick="copyPrompt('Rice stock entha undi?', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">Reduce stock 6 kg Basmati Rice</span>
+          <button class="copy-btn" onclick="copyPrompt('Reduce stock 6 kg Basmati Rice', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">Which products are running low?</span>
+          <button class="copy-btn" onclick="copyPrompt('Which products are running low?', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">Show stock history</span>
+          <button class="copy-btn" onclick="copyPrompt('Show stock history', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">Suggest restocking quantities</span>
+          <button class="copy-btn" onclick="copyPrompt('Suggest restocking quantities', this)">Copy</button>
+        </div>
+      </div>
+      <div class="expected-box">
+        <strong>What happens:</strong> Basmati Rice drops from 10 kg to 4 kg, triggers low-stock alert (&le; 5 kg), logs a sale transaction, and calculates restock suggestions.
+      </div>
+    </section>
+
+    <!-- Scene 5 -->
+    <section class="scene-card" data-group="growth">
+      <div class="scene-header">
+        <div>
+          <span class="scene-tag">Scene 5 • Deterministic Pricing</span>
+          <h3 class="scene-title">Profit, Margin &amp; Break-Even Calculator</h3>
+        </div>
+        <label class="check-label"><input type="checkbox" onchange="updateProgress(this)" /> Done</label>
+      </div>
+      <div class="talk-box">
+        <strong>What to explain:</strong> LLMs are bad at arithmetic, so MarketPilot extracts the numbers and runs 100% deterministic Python math in <code>pricing_service.py</code> to compute total cost, marketplace fees, GST, net profit, margin %, break-even price, and suggested price.
+      </div>
+      <div class="prompts-list">
+        <div class="prompt-row">
+          <span class="prompt-text">Calculate profit if purchase cost is 100, packaging 10, shipping 40, marketplace fee 10%, selling price 250</span>
+          <button class="copy-btn" onclick="copyPrompt('Calculate profit if purchase cost is 100, packaging 10, shipping 40, marketplace fee 10%, selling price 250', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">What should my selling price be if purchase cost is 200, shipping 30, and desired margin is 25%?</span>
+          <button class="copy-btn" onclick="copyPrompt('What should my selling price be if purchase cost is 200, shipping 30, and desired margin is 25%?', this)">Copy</button>
+        </div>
+      </div>
+      <div class="expected-box">
+        <strong>What happens:</strong> Returns exact Python-computed figures (e.g., Total Cost ₹175.00, Net Profit ₹75.00, Margin 30%, Break-even ₹166.67).
+      </div>
+    </section>
+
+    <!-- Scene 6 -->
+    <section class="scene-card" data-group="growth">
+      <div class="scene-header">
+        <div>
+          <span class="scene-tag">Scene 6 • Product Listings</span>
+          <h3 class="scene-title">Grounded SEO Listings for Marketplaces</h3>
+        </div>
+        <label class="check-label"><input type="checkbox" onchange="updateProgress(this)" /> Done</label>
+      </div>
+      <div class="talk-box">
+        <strong>What to explain:</strong> The Listing node pulls real product fields from SQLite—never inventing fake certifications like "ISO" or "organic"—saves the Amazon/Flipkart/Shopify/WooCommerce listing as a draft, and requires approval before publishing.
+      </div>
+      <div class="prompts-list">
+        <div class="prompt-row">
+          <span class="prompt-text">Create an Amazon listing for Basmati Rice</span>
+          <button class="copy-btn" onclick="copyPrompt('Create an Amazon listing for Basmati Rice', this)">Copy</button>
+        </div>
+      </div>
+      <div class="expected-box">
+        <strong>What happens:</strong> Generates SEO title, bullet points, keywords, category suggestion, and saves <code>ProductListing(status="draft")</code> with Yes/No approval buttons.
+      </div>
+    </section>
+
+    <!-- Scene 7 -->
+    <section class="scene-card" data-group="growth">
+      <div class="scene-header">
+        <div>
+          <span class="scene-tag">Scene 7 • Multilingual Marketing &amp; Instagram</span>
+          <h3 class="scene-title">Regional Campaigns + Approval-Gated Instagram Publishing</h3>
+        </div>
+        <label class="check-label"><input type="checkbox" onchange="updateProgress(this)" /> Done</label>
+      </div>
+      <div class="talk-box">
+        <strong>What to explain:</strong> Small Indian businesses sell locally in Telugu, Hindi, and English. MarketPilot drafts platform-tailored posts, hashtags, and poster concepts, saves them as drafts, and can connect via Meta OAuth 2.0 (<code>/instagram</code>) to publish only after explicit user approval.
+      </div>
+      <div class="prompts-list">
+        <div class="prompt-row">
+          <span class="prompt-text">Create Instagram promotion in Telugu</span>
+          <button class="copy-btn" onclick="copyPrompt('Create Instagram promotion in Telugu', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">Write a WhatsApp Diwali offer post in Hindi</span>
+          <button class="copy-btn" onclick="copyPrompt('Write a WhatsApp Diwali offer post in Hindi', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <div><span class="prompt-text">/instagram</span> <span class="prompt-note">(shows Instagram Business OAuth status &amp; connect button)</span></div>
+          <button class="copy-btn" onclick="copyPrompt('/instagram', this)">Copy</button>
+        </div>
+      </div>
+      <div class="expected-box">
+        <strong>What happens:</strong> Replies in Telugu/Hindi script with hashtags and poster concept, stores a <code>SocialPost</code> draft, and waits for confirmation.
+      </div>
+    </section>
+
+    <!-- Scene 8 -->
+    <section class="scene-card" data-group="integrations">
+      <div class="scene-header">
+        <div>
+          <span class="scene-tag">Scene 8 • Google Sheets &amp; Excel</span>
+          <h3 class="scene-title">Spreadsheet Sync, Conflict Detection &amp; Offline CSV/Excel</h3>
+        </div>
+        <label class="check-label"><input type="checkbox" onchange="updateProgress(this)" /> Done</label>
+      </div>
+      <div class="talk-box">
+        <strong>What to explain:</strong> The SQLite database is always the primary source of truth. Google Sheets is an optional reporting/sync layer connected via least-privilege OAuth 2.0 + PKCE with encrypted tokens and conflict detection so manual user edits in Sheets aren't silently overwritten.
+      </div>
+      <div class="prompts-list">
+        <div class="prompt-row">
+          <span class="prompt-text">/google</span>
+          <button class="copy-btn" onclick="copyPrompt('/google', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">Create a Google Sheet for my products</span>
+          <button class="copy-btn" onclick="copyPrompt('Create a Google Sheet for my products', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">Add my products to Google Sheets</span>
+          <button class="copy-btn" onclick="copyPrompt('Add my products to Google Sheets', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <div><span class="prompt-text">Export my product catalog</span> <span class="prompt-note">(or upload a .csv / .xlsx file directly in chat)</span></div>
+          <button class="copy-btn" onclick="copyPrompt('Export my product catalog', this)">Copy</button>
+        </div>
+      </div>
+      <div class="expected-box">
+        <strong>What happens:</strong> Syncs products to Google Sheets (or exports local CSV/Excel if Google isn't connected).
+      </div>
+    </section>
+
+    <!-- Scene 9 -->
+    <section class="scene-card" data-group="integrations">
+      <div class="scene-header">
+        <div>
+          <span class="scene-tag">Scene 9 • Drive, Gmail &amp; Calendar</span>
+          <h3 class="scene-title">Private Folders, Approval-Gated Emails &amp; Reminders</h3>
+        </div>
+        <label class="check-label"><input type="checkbox" onchange="updateProgress(this)" /> Done</label>
+      </div>
+      <div class="talk-box">
+        <strong>What to explain:</strong> Uploading a product photo or PDF invoice in Telegram automatically organizes it into private <code>MarketPilot/</code> Drive folders. Gmail creates real drafts and never sends emails without explicit approval, and Calendar deduplicates recurring reminders.
+      </div>
+      <div class="prompts-list">
+        <div class="prompt-row">
+          <span class="prompt-text">Setup Google Drive folders</span>
+          <button class="copy-btn" onclick="copyPrompt('Setup Google Drive folders', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <div><span class="prompt-text">[Send a product photo or PDF invoice in Telegram]</span> <span class="prompt-note">→ saves to Drive Product Images/ or Invoices/</span></div>
+          <button class="copy-btn" onclick="copyPrompt('Search Drive for invoice', this)">Copy Search</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">Write an email to my supplier asking for 50 kg sugar</span>
+          <button class="copy-btn" onclick="copyPrompt('Write an email to my supplier asking for 50 kg sugar', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">Remind me to check stock every Monday</span>
+          <button class="copy-btn" onclick="copyPrompt('Remind me to check stock every Monday', this)">Copy</button>
+        </div>
+      </div>
+      <div class="expected-box">
+        <strong>What happens:</strong> Creates 8 private Drive folders, drafts a real Gmail message waiting for Yes/No confirmation, and creates a deduplicated Monday recurring Calendar event.
+      </div>
+    </section>
+
+    <!-- Scene 10 -->
+    <section class="scene-card" data-group="integrations">
+      <div class="scene-header">
+        <div>
+          <span class="scene-tag">Scene 10 • Marketplaces &amp; Language Toggle</span>
+          <h3 class="scene-title">Honest Marketplace Verification &amp; Language Switch</h3>
+        </div>
+        <label class="check-label"><input type="checkbox" onchange="updateProgress(this)" /> Done</label>
+      </div>
+      <div class="talk-box">
+        <strong>What to explain:</strong> MarketPilot provides official onboarding guides for Shopify, WooCommerce, Amazon, Flipkart, ONDC, Zomato, and Swiggy—and never claims a marketplace is connected unless its API (Shopify/WooCommerce) returns HTTP 200 verification.
+      </div>
+      <div class="prompts-list">
+        <div class="prompt-row">
+          <span class="prompt-text">How do I start a Shopify store?</span>
+          <button class="copy-btn" onclick="copyPrompt('How do I start a Shopify store?', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <span class="prompt-text">/connections</span>
+          <button class="copy-btn" onclick="copyPrompt('/connections', this)">Copy</button>
+        </div>
+        <div class="prompt-row">
+          <div><span class="prompt-text">/help</span> <span class="prompt-note">(Show all 19 commands &amp; tap 🌐 Language button to switch EN/TE/HI)</span></div>
+          <button class="copy-btn" onclick="copyPrompt('/help', this)">Copy</button>
+        </div>
+      </div>
+      <div class="expected-box">
+        <strong>What happens:</strong> Displays verified status honestly across Google, Instagram, and Marketplaces, plus interactive inline menus.
+      </div>
+    </section>
+
+    <h2 class="section-title">3. Audience Q&amp;A Cheat Sheet</h2>
+    <div class="qa-grid">
+      <div class="qa-card">
+        <h3>Q: How are Google &amp; Instagram tokens secured?</h3>
+        <p>MarketPilot uses official OAuth 2.0 (with HMAC-signed state and PKCE for Google). Refresh/access tokens are encrypted at rest with Fernet symmetric encryption before saving to SQLite, never logged, and never requested via Telegram passwords or OTPs.</p>
+      </div>
+      <div class="qa-card">
+        <h3>Q: What if a small shop owner doesn't use Google Workspace?</h3>
+        <p>Google integration is 100% optional. All catalog, inventory, pricing, listing, and marketing features work locally on SQLite with CSV and Excel (.xlsx) import/export fallbacks.</p>
+      </div>
+      <div class="qa-card">
+        <h3>Q: Can the LLM hallucinate prices, stock, or send emails by mistake?</h3>
+        <p>No. Profit/margin math runs in deterministic Python, inventory/product reads come strictly from SQLite, and destructive or outbound actions (delete product, send Gmail draft, overwrite Sheets, publish Instagram) enforce explicit user confirmation.</p>
+      </div>
+      <div class="qa-card">
+        <h3>Q: Does it remember conversations if the server restarts?</h3>
+        <p>Yes. LangGraph state is persisted by unique thread IDs in a custom <code>SQLiteCheckpointSaver</code> alongside relational business records.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    MarketPilot AI • Built with Python, LangGraph, Groq, FastAPI, SQLAlchemy, python-telegram-bot, Google APIs &amp; Meta Graph API
+  </footer>
+
+  <script>
+    function copyPrompt(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+      });
+    }
+
+    function updateProgress(checkbox) {
+      const card = checkbox.closest(".scene-card");
+      card.classList.toggle("done", checkbox.checked);
+      const total = document.querySelectorAll(".scene-card").length;
+      const done = document.querySelectorAll(".scene-card input:checked").length;
+      document.getElementById("progressText").textContent = `Completed: ${done} / ${total} scenes`;
+    }
+
+    function filterScenes(group, pill) {
+      document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      document.querySelectorAll(".scene-card").forEach((card) => {
+        card.style.display = (group === "all" || card.dataset.group === group) ? "block" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
